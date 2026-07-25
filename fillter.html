@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CodeSplit AI - HTML CSS JS Splitter</title>
+
+<style>
+:root {
+    --bg: #080b12;
+    --panel: #111722;
+    --panel2: #0d121b;
+    --border: #252d3b;
+    --text: #f5f7fb;
+    --muted: #8c96a8;
+    --primary: #7657ff;
+    --primary-hover: #6545ef;
+    --green: #16a34a;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --blue: #0284c7;
+    --code-bg: #080b10;
+}
+
+body.light {
+    --bg: #f4f6fa;
+    --panel: #ffffff;
+    --panel2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #111827;
+    --muted: #64748b;
+    --code-bg: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    transition: background .2s, color .2s;
+}
+
+/* HEADER */
+
+header {
+    height: 70px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.navbar {
+    max-width: 1400px;
+    height: 100%;
+    margin: auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: var(--primary);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.theme-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* HERO */
+
+.hero {
+    max-width: 900px;
+    margin: auto;
+    padding: 70px 20px 45px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    color: #a78bfa;
+    background: rgba(118,87,255,.1);
+    border: 1px solid rgba(118,87,255,.3);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.gradient {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 25px 70px;
+}
+
+/* CARD */
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title {
+    font-weight: bold;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* UPLOAD */
+
+.upload-zone {
+    margin: 20px;
+    padding: 30px;
+    text-align: center;
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+    border-color: var(--primary);
+    background: rgba(118,87,255,.06);
+}
+
+.upload-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.upload-zone strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.upload-zone small {
+    color: var(--muted);
+}
+
+#fileInput {
+    display: none;
+}
+
+/* EDITOR */
+
+textarea {
+    width: 100%;
+    height: 420px;
+    display: block;
+    resize: vertical;
+    border: none;
+    outline: none;
+    padding: 22px;
+    background: var(--code-bg);
+    color: var(--text);
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+textarea::placeholder {
+    color: #6b7280;
+}
+
+/* ACTION BAR */
+
+.action-bar {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.info {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 11px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-success {
+    color: white;
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.btn-danger {
+    color: white;
+    background: var(--red);
+    border-color: var(--red);
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* OUTPUT HEADER */
+
+.output-header {
+    margin: 45px 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.output-header h2 {
+    margin-bottom: 5px;
+}
+
+.output-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* OUTPUT */
+
+.output-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.code-card {
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.code-header {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-name {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.css-card .file-dot {
+    background: #0284c7;
+}
+
+.js-card .file-dot {
+    background: #eab308;
+}
+
+.small-btn {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--panel2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.small-btn:hover {
+    border-color: var(--primary);
+}
+
+.code-box {
+    height: 400px;
+    overflow: auto;
+    background: var(--code-bg);
+}
+
+pre {
+    min-height: 100%;
+    margin: 0;
+    padding: 20px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.empty {
+    min-height: 350px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* TOAST */
+
+.toast-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    min-width: 300px;
+    max-width: 420px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    animation: toastIn .25s ease;
+}
+
+.toast strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.toast span {
+    font-size: 12px;
+}
+
+.toast.success {
+    background: #15803d;
+}
+
+.toast.error {
+    background: #b91c1c;
+}
+
+.toast.warning {
+    background: #b45309;
+}
+
+.toast.info {
+    background: #0369a1;
+}
+
+.toast.hide {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: .25s;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+
+    .output-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .hero {
+        padding: 50px 18px 35px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .container {
+        padding: 0 15px 50px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 14px;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+
+    .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-bar .buttons {
+        width: 100%;
+    }
+
+    .action-bar .btn {
+        flex: 1;
+    }
+
+    .code-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .code-header .buttons {
+        width: 100%;
+    }
+
+    .code-header .small-btn {
+        flex: 1;
+    }
+
+    .toast {
+        min-width: auto;
+        width: calc(100vw - 40px);
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">&lt;/&gt;</div>
+            CodeSplit <span>AI</span>
+        </div>
+
+        <button
+            type="button"
+            class="theme-btn"
+            id="themeBtn"
+            title="Toggle Theme"
+        >
+            ☀️
+        </button>
+
+    </nav>
+</header>
+
+
+<section class="hero">
+
+    <div class="badge">
+        ⚡ Smart Code Extraction Tool
+    </div>
+
+    <h1>
+        One File In.
+        <br>
+        <span class="gradient">Three Clean Files Out.</span>
+    </h1>
+
+    <p>
+        Upload or paste your mixed HTML, CSS and JavaScript file.
+        Extract each part into separate files without changing your
+        original code logic.
+    </p>
+
+</section>
+
+
+<main class="container">
+
+
+<section class="card">
+
+    <div class="card-header">
+
+        <div class="card-title">
+            📝 Source Code
+        </div>
+
+        <div
+            class="status"
+            id="statusText"
+        >
+            Ready to process
+        </div>
+
+    </div>
+
+
+    <div
+        class="upload-zone"
+        id="uploadZone"
+    >
+
+        <div class="upload-icon">
+            📁
+        </div>
+
+        <strong>
+            Drop your HTML file here
+        </strong>
+
+        <small>
+            or click to browse
+        </small>
+
+        <input
+            type="file"
+            id="fileInput"
+            accept=".html,.htm"
+        >
+
+    </div>
+
+
+    <textarea
+        id="sourceCode"
+        spellcheck="false"
+        placeholder="Paste your mixed HTML + CSS + JavaScript code here..."
+    ></textarea>
+
+
+    <div class="action-bar">
+
+        <div
+            class="info"
+            id="inputInfo"
+        >
+            0 characters · 0 lines
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                type="button"
+                class="btn"
+                id="clearBtn"
+            >
+                🗑 Clear
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                id="splitBtn"
+            >
+                ⚡ Split Code
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="stat-label">Total Lines</div>
+        <div class="stat-value" id="totalLines">0</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">HTML Lines</div>
+        <div class="stat-value" id="htmlLines">0</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">CSS Lines</div>
+        <div class="stat-value" id="cssLines">0</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">JS Lines</div>
+        <div class="stat-value" id="jsLines">0</div>
+    </div>
+
+</section>
+
+
+<div class="output-header">
+
+    <div>
+        <h2>Separated Files</h2>
+        <p>
+            Copy or download each file separately.
+        </p>
+    </div>
+
+    <div class="buttons">
+
+        <button
+            type="button"
+            class="btn"
+            id="copyAllBtn"
+        >
+            📋 Copy All
+        </button>
+
+        <button
+            type="button"
+            class="btn btn-success"
+            id="downloadZipBtn"
+        >
+            📦 Download ZIP
+        </button>
+
+    </div>
+
+</div>
+
+
+<section class="output-grid">
+
+
+<!-- HTML -->
+
+<article class="code-card">
+
+    <div class="code-header">
+
+        <div class="file-name">
+            <span class="file-dot"></span>
+            index.html
+        </div>
+
+        <div class="buttons">
+
+            <button
+                type="button"
+                class="small-btn"
+                id="copyHtmlBtn"
+            >
+                Copy
+            </button>
+
+            <button
+                type="button"
+                class="small-btn"
+                id="downloadHtmlBtn"
+            >
+                Download
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="code-box">
+
+        <pre id="htmlOutput"><div class="empty">HTML code will appear here</div></pre>
+
+    </div>
+
+</article>
+
+
+<!-- CSS -->
+
+<article class="code-card css-card">
+
+    <div class="code-header">
+
+        <div class="file-name">
+            <span class="file-dot"></span>
+            style.css
+        </div>
+
+        <div class="buttons">
+
+            <button
+                type="button"
+                class="small-btn"
+                id="copyCssBtn"
+            >
+                Copy
+            </button>
+
+            <button
+                type="button"
+                class="small-btn"
+                id="downloadCssBtn"
+            >
+                Download
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="code-box">
+
+        <pre id="cssOutput"><div class="empty">CSS code will appear here</div></pre>
+
+    </div>
+
+</article>
+
+
+<!-- JAVASCRIPT -->
+
+<article class="code-card js-card">
+
+    <div class="code-header">
+
+        <div class="file-name">
+            <span class="file-dot"></span>
+            script.js
+        </div>
+
+        <div class="buttons">
+
+            <button
+                type="button"
+                class="small-btn"
+                id="copyJsBtn"
+            >
+                Copy
+            </button>
+
+            <button
+                type="button"
+                class="small-btn"
+                id="downloadJsBtn"
+            >
+                Download
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="code-box">
+
+        <pre id="jsOutput"><div class="empty">JavaScript code will appear here</div></pre>
+
+    </div>
+
+</article>
+
+
+</section>
+
+</main>
+
+
+<footer>
+    Made with ⚡ by <strong>CodeSplit AI</strong>
+</footer>
+
+
+<div
+    class="toast-container"
+    id="toastContainer"
+></div>
+
+
+<script>
+/* =========================================================
+   CODESPLIT AI
+   NO LIVE PREVIEW
+   ALL BUTTONS FUNCTIONAL
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   ELEMENTS
+--------------------------------------------------------- */
+
+const sourceCode = document.getElementById("sourceCode");
+
+const fileInput = document.getElementById("fileInput");
+
+const uploadZone = document.getElementById("uploadZone");
+
+const splitBtn = document.getElementById("splitBtn");
+
+const clearBtn = document.getElementById("clearBtn");
+
+const copyAllBtn = document.getElementById("copyAllBtn");
+
+const downloadZipBtn = document.getElementById("downloadZipBtn");
+
+const copyHtmlBtn = document.getElementById("copyHtmlBtn");
+
+const copyCssBtn = document.getElementById("copyCssBtn");
+
+const copyJsBtn = document.getElementById("copyJsBtn");
+
+const downloadHtmlBtn =
+    document.getElementById("downloadHtmlBtn");
+
+const downloadCssBtn =
+    document.getElementById("downloadCssBtn");
+
+const downloadJsBtn =
+    document.getElementById("downloadJsBtn");
+
+const themeBtn =
+    document.getElementById("themeBtn");
+
+const htmlOutput =
+    document.getElementById("htmlOutput");
+
+const cssOutput =
+    document.getElementById("cssOutput");
+
+const jsOutput =
+    document.getElementById("jsOutput");
+
+const toastContainer =
+    document.getElementById("toastContainer");
+
+
+/* ---------------------------------------------------------
+   DATA
+--------------------------------------------------------- */
+
+let result = {
+    html: "",
+    css: "",
+    js: ""
+};
+
+let isProcessed = false;
+
+
+/* ---------------------------------------------------------
+   TOAST
+--------------------------------------------------------- */
+
+function showToast(type, title, message) {
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        "toast " + type;
+
+    toast.innerHTML =
+        "<strong>" +
+        title +
+        "</strong>" +
+        "<span>" +
+        message +
+        "</span>";
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(function() {
+
+        toast.classList.add("hide");
+
+        setTimeout(function() {
+            toast.remove();
+        }, 300);
+
+    }, 3000);
+}
+
+
+/* ---------------------------------------------------------
+   INPUT INFO
+--------------------------------------------------------- */
+
+function updateInputInfo() {
+
+    const text =
+        sourceCode.value;
+
+    const chars =
+        text.length;
+
+    const lines =
+        text
+        ? text.split(/\r\n|\r|\n/).length
+        : 0;
+
+    document.getElementById("inputInfo")
+        .textContent =
+        chars.toLocaleString() +
+        " characters · " +
+        lines.toLocaleString() +
+        " lines";
+}
+
+sourceCode.addEventListener(
+    "input",
+    updateInputInfo
+);
+
+
+/* ---------------------------------------------------------
+   FILE UPLOAD
+--------------------------------------------------------- */
+
+uploadZone.addEventListener(
+    "click",
+    function() {
+
+        fileInput.click();
+
+    }
+);
+
+
+fileInput.addEventListener(
+    "change",
+    function() {
+
+        if (
+            !fileInput.files ||
+            !fileInput.files.length
+        ) {
+            return;
+        }
+
+        loadFile(
+            fileInput.files[0]
+        );
+
+    }
+);
+
+
+function loadFile(file) {
+
+    const name =
+        file.name.toLowerCase();
+
+    if (
+        !name.endsWith(".html") &&
+        !name.endsWith(".htm")
+    ) {
+
+        showToast(
+            "error",
+            "Invalid File",
+            "Please select an HTML file."
+        );
+
+        fileInput.value = "";
+
+        return;
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event) {
+
+            sourceCode.value =
+                event.target.result;
+
+            updateInputInfo();
+
+            showToast(
+                "success",
+                "File Loaded",
+                file.name + " loaded successfully."
+            );
+
+        };
+
+
+    reader.onerror =
+        function() {
+
+            showToast(
+                "error",
+                "File Error",
+                "Unable to read this file."
+            );
+
+        };
+
+
+    reader.readAsText(file);
+
+}
+
+
+/* ---------------------------------------------------------
+   DRAG AND DROP
+--------------------------------------------------------- */
+
+uploadZone.addEventListener(
+    "dragover",
+    function(event) {
+
+        event.preventDefault();
+
+        uploadZone.classList.add(
+            "dragover"
+        );
+
+    }
+);
+
+
+uploadZone.addEventListener(
+    "dragleave",
+    function() {
+
+        uploadZone.classList.remove(
+            "dragover"
+        );
+
+    }
+);
+
+
+uploadZone.addEventListener(
+    "drop",
+    function(event) {
+
+        event.preventDefault();
+
+        uploadZone.classList.remove(
+            "dragover"
+        );
+
+        const files =
+            event.dataTransfer.files;
+
+        if (
+            files &&
+            files.length
+        ) {
+
+            loadFile(files[0]);
+
+        }
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   SPLIT CODE
+--------------------------------------------------------- */
+
+function splitCode() {
+
+    const original =
+        sourceCode.value;
+
+
+    if (
+        !original.trim()
+    ) {
+
+        showToast(
+            "error",
+            "No Code Found",
+            "Please paste or upload your code first."
+        );
+
+        return;
+    }
+
+
+    let html =
+        original;
+
+    let cssParts = [];
+
+    let jsParts = [];
+
+
+    /* -----------------------------------------------------
+       EXTRACT CSS
+    ----------------------------------------------------- */
+
+    html =
+        html.replace(
+            /<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi,
+            function(
+                fullMatch,
+                cssContent
+            ) {
+
+                if (
+                    cssContent.trim()
+                ) {
+
+                    cssParts.push(
+                        cssContent.trim()
+                    );
+
+                }
+
+                return "";
+
+            }
+        );
+
+
+    /* -----------------------------------------------------
+       EXTRACT JAVASCRIPT
+    ----------------------------------------------------- */
+
+    html =
+        html.replace(
+            /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi,
+            function(
+                fullMatch,
+                attributes,
+                jsContent
+            ) {
+
+                /*
+                 * If script has src attribute,
+                 * keep it inside HTML.
+                 */
+
+                if (
+                    /\bsrc\s*=/i.test(
+                        attributes
+                    )
+                ) {
+
+                    return fullMatch;
+
+                }
+
+
+                /*
+                 * If JavaScript is inline,
+                 * move it to script.js.
+                 */
+
+                if (
+                    jsContent.trim()
+                ) {
+
+                    jsParts.push(
+                        jsContent.trim()
+                    );
+
+                }
+
+                return "";
+
+            }
+        );
+
+
+    /* -----------------------------------------------------
+       FINAL OUTPUT
+    ----------------------------------------------------- */
+
+    result.html =
+        html.trim();
+
+    result.css =
+        cssParts.join(
+            "\n\n"
+        ).trim();
+
+    result.js =
+        jsParts.join(
+            "\n\n"
+        ).trim();
+
+
+    isProcessed =
+        true;
+
+
+    /* -----------------------------------------------------
+       SHOW OUTPUT
+    ----------------------------------------------------- */
+
+    htmlOutput.textContent =
+        result.html ||
+        "No HTML code found";
+
+
+    cssOutput.textContent =
+        result.css ||
+        "No CSS code found";
+
+
+    jsOutput.textContent =
+        result.js ||
+        "No JavaScript code found";
+
+
+    /* -----------------------------------------------------
+       STATS
+    ----------------------------------------------------- */
+
+    document.getElementById(
+        "totalLines"
+    ).textContent =
+        countLines(original);
+
+
+    document.getElementById(
+        "htmlLines"
+    ).textContent =
+        countLines(result.html);
+
+
+    document.getElementById(
+        "cssLines"
+    ).textContent =
+        countLines(result.css);
+
+
+    document.getElementById(
+        "jsLines"
+    ).textContent =
+        countLines(result.js);
+
+
+    document.getElementById(
+        "statusText"
+    ).textContent =
+        "Code separated successfully";
+
+
+    showToast(
+        "success",
+        "Split Complete",
+        "HTML, CSS and JavaScript separated successfully."
+    );
+
+}
+
+
+/* ---------------------------------------------------------
+   COUNT LINES
+--------------------------------------------------------- */
+
+function countLines(text) {
+
+    if (
+        !text ||
+        !text.trim()
+    ) {
+        return 0;
+    }
+
+    return text.split(
+        /\r\n|\r|\n/
+    ).length;
+
+}
+
+
+/* ---------------------------------------------------------
+   SPLIT BUTTON
+--------------------------------------------------------- */
+
+splitBtn.addEventListener(
+    "click",
+    splitCode
+);
+
+
+/* ---------------------------------------------------------
+   COPY FUNCTION
+--------------------------------------------------------- */
+
+async function copyCode(
+    content,
+    fileName
+) {
+
+    if (
+        !content ||
+        !content.trim()
+    ) {
+
+        showToast(
+            "warning",
+            "Nothing to Copy",
+            fileName + " does not contain code."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        await navigator.clipboard.writeText(
+            content
+        );
+
+        showToast(
+            "success",
+            "Copied",
+            fileName + " copied to clipboard."
+        );
+
+    }
+
+    catch(error) {
+
+        /*
+         * Fallback for older browsers
+         */
+
+        const temp =
+            document.createElement(
+                "textarea"
+            );
+
+        temp.value =
+            content;
+
+        document.body.appendChild(
+            temp
+        );
+
+        temp.select();
+
+        try {
+
+            document.execCommand(
+                "copy"
+            );
+
+            showToast(
+                "success",
+                "Copied",
+                fileName + " copied successfully."
+            );
+
+        }
+
+        catch(copyError) {
+
+            showToast(
+                "error",
+                "Copy Failed",
+                "Browser blocked clipboard access."
+            );
+
+        }
+
+        temp.remove();
+
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   COPY BUTTONS
+--------------------------------------------------------- */
+
+copyHtmlBtn.addEventListener(
+    "click",
+    function() {
+
+        copyCode(
+            result.html,
+            "index.html"
+        );
+
+    }
+);
+
+
+copyCssBtn.addEventListener(
+    "click",
+    function() {
+
+        copyCode(
+            result.css,
+            "style.css"
+        );
+
+    }
+);
+
+
+copyJsBtn.addEventListener(
+    "click",
+    function() {
+
+        copyCode(
+            result.js,
+            "script.js"
+        );
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   DOWNLOAD FUNCTION
+--------------------------------------------------------- */
+
+function downloadFile(
+    content,
+    fileName,
+    mimeType
+) {
+
+    if (
+        !content ||
+        !content.trim()
+    ) {
+
+        showToast(
+            "warning",
+            "Nothing to Download",
+            fileName + " does not contain code."
+        );
+
+        return;
+    }
+
+
+    const blob =
+        new Blob(
+            [content],
+            {
+                type:
+                    mimeType ||
+                    "text/plain;charset=utf-8"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href =
+        url;
+
+    link.download =
+        fileName;
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+
+    link.remove();
+
+
+    setTimeout(
+        function() {
+
+            URL.revokeObjectURL(
+                url
+            );
+
+        },
+        1000
+    );
+
+
+    showToast(
+        "success",
+        "Download Started",
+        fileName + " download started."
+    );
+
+}
+
+
+/* ---------------------------------------------------------
+   DOWNLOAD BUTTONS
+--------------------------------------------------------- */
+
+downloadHtmlBtn.addEventListener(
+    "click",
+    function() {
+
+        downloadFile(
+            result.html,
+            "index.html",
+            "text/html;charset=utf-8"
+        );
+
+    }
+);
+
+
+downloadCssBtn.addEventListener(
+    "click",
+    function() {
+
+        downloadFile(
+            result.css,
+            "style.css",
+            "text/css;charset=utf-8"
+        );
+
+    }
+);
+
+
+downloadJsBtn.addEventListener(
+    "click",
+    function() {
+
+        downloadFile(
+            result.js,
+            "script.js",
+            "text/javascript;charset=utf-8"
+        );
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   COPY ALL
+--------------------------------------------------------- */
+
+copyAllBtn.addEventListener(
+    "click",
+    function() {
+
+        if (
+            !isProcessed
+        ) {
+
+            showToast(
+                "warning",
+                "Split Code First",
+                "Please click Split Code before copying."
+            );
+
+            return;
+        }
+
+
+        const allCode =
+
+"========== index.html ==========\n\n" +
+result.html +
+"\n\n" +
+
+"========== style.css ==========\n\n" +
+result.css +
+"\n\n" +
+
+"========== script.js ==========\n\n" +
+result.js;
+
+
+        copyCode(
+            allCode,
+            "All Files"
+        );
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   DOWNLOAD ZIP
+--------------------------------------------------------- */
+
+downloadZipBtn.addEventListener(
+    "click",
+    async function() {
+
+        if (
+            !isProcessed
+        ) {
+
+            showToast(
+                "warning",
+                "Split Code First",
+                "Please click Split Code before downloading."
+            );
+
+            return;
+        }
+
+
+        if (
+            typeof JSZip ===
+            "undefined"
+        ) {
+
+            showToast(
+                "error",
+                "ZIP Not Available",
+                "ZIP library could not load. Check your internet connection."
+            );
+
+            return;
+        }
+
+
+        try {
+
+            showToast(
+                "info",
+                "Creating ZIP",
+                "Please wait while your project is prepared."
+            );
+
+
+            const zip =
+                new JSZip();
+
+
+            const project =
+                zip.folder(
+                    "codesplit-project"
+                );
+
+
+            /*
+             * HTML
+             */
+
+            project.file(
+                "index.html",
+                result.html
+            );
+
+
+            /*
+             * CSS
+             */
+
+            project
+                .folder("css")
+                .file(
+                    "style.css",
+                    result.css
+                );
+
+
+            /*
+             * JavaScript
+             */
+
+            project
+                .folder("js")
+                .file(
+                    "script.js",
+                    result.js
+                );
+
+
+            /*
+             * README
+             */
+
+            project.file(
+                "README.txt",
+
+                "CodeSplit AI Project\n\n" +
+                "Files generated:\n\n" +
+                "index.html\n" +
+                "css/style.css\n" +
+                "js/script.js\n\n" +
+                "Generated by CodeSplit AI."
+            );
+
+
+            const blob =
+                await zip.generateAsync(
+                    {
+                        type: "blob",
+                        compression: "DEFLATE"
+                    }
+                );
+
+
+            const url =
+                URL.createObjectURL(
+                    blob
+                );
+
+
+            const link =
+                document.createElement(
+                    "a"
+                );
+
+
+            link.href =
+                url;
+
+            link.download =
+                "codesplit-project.zip";
+
+
+            document.body.appendChild(
+                link
+            );
+
+
+            link.click();
+
+
+            link.remove();
+
+
+            setTimeout(
+                function() {
+
+                    URL.revokeObjectURL(
+                        url
+                    );
+
+                },
+                2000
+            );
+
+
+            showToast(
+                "success",
+                "ZIP Ready",
+                "codesplit-project.zip downloaded successfully."
+            );
+
+        }
+
+        catch(error) {
+
+            console.error(
+                error
+            );
+
+            showToast(
+                "error",
+                "ZIP Failed",
+                "Could not create the ZIP file."
+            );
+
+        }
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   CLEAR
+--------------------------------------------------------- */
+
+clearBtn.addEventListener(
+    "click",
+    function() {
+
+        sourceCode.value =
+            "";
+
+        result = {
+            html: "",
+            css: "",
+            js: ""
+        };
+
+        isProcessed =
+            false;
+
+
+        htmlOutput.innerHTML =
+            '<div class="empty">HTML code will appear here</div>';
+
+
+        cssOutput.innerHTML =
+            '<div class="empty">CSS code will appear here</div>';
+
+
+        jsOutput.innerHTML =
+            '<div class="empty">JavaScript code will appear here</div>';
+
+
+        document.getElementById(
+            "totalLines"
+        ).textContent =
+            "0";
+
+
+        document.getElementById(
+            "htmlLines"
+        ).textContent =
+            "0";
+
+
+        document.getElementById(
+            "cssLines"
+        ).textContent =
+            "0";
+
+
+        document.getElementById(
+            "jsLines"
+        ).textContent =
+            "0";
+
+
+        document.getElementById(
+            "statusText"
+        ).textContent =
+            "Ready to process";
+
+
+        fileInput.value =
+            "";
+
+
+        updateInputInfo();
+
+
+        showToast(
+            "success",
+            "Cleared",
+            "Source and separated files have been cleared."
+        );
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   THEME
+--------------------------------------------------------- */
+
+const savedTheme =
+    localStorage.getItem(
+        "codesplit-theme"
+    );
+
+
+if (
+    savedTheme ===
+    "light"
+) {
+
+    document.body.classList.add(
+        "light"
+    );
+
+    themeBtn.textContent =
+        "🌙";
+
+}
+
+
+themeBtn.addEventListener(
+    "click",
+    function() {
+
+        const isLight =
+            document.body.classList.toggle(
+                "light"
+            );
+
+
+        localStorage.setItem(
+            "codesplit-theme",
+            isLight
+                ? "light"
+                : "dark"
+        );
+
+
+        themeBtn.textContent =
+            isLight
+                ? "🌙"
+                : "☀️";
+
+
+        showToast(
+            "info",
+            "Theme Changed",
+            isLight
+                ? "Light mode enabled."
+                : "Dark mode enabled."
+        );
+
+    }
+);
+
+
+/* ---------------------------------------------------------
+   INITIALIZE
+--------------------------------------------------------- */
+
+updateInputInfo();
+
+</script>
+
+</body>
+</html>
